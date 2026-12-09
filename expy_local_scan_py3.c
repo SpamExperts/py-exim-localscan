@@ -82,6 +82,10 @@ static PyObject * expy_header_line_getattr(expy_header_line_t *self, char *name)
     if (!strcmp(name, "text"))
         return PyUnicode_FromString((const char *)self->hline->text);
 
+    if (!strcmp(name, "raw"))
+        return PyBytes_FromStringAndSize((const char *)self->hline->text,
+                                         (Py_ssize_t)strlen((const char *)self->hline->text));
+
     if (!strcmp(name, "type"))
         {
         char ch = (char)(self->hline->type);
